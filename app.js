@@ -104,7 +104,7 @@ if (RM) ft = TT;
 /* ---------- the house: a small cut-away model behind the box ---------- */
 // house-local plan coordinates (x right, y back); the house sits behind the box, scaled down like a model
 const HOUSE = { x: -70, y: 480, s: .64 };
-const hs = () => L.mobile ? { x: -110, y: 760, s: .44 } : HOUSE;
+const hs = () => L.mobile ? { x: -60, y: 640, s: .36 } : HOUSE;
 const DEV = [
   { x: 870, y: 60, rot: -25, lx: 0, ly: 0 },     // heat pump: outside, next to the house
   { x: -430, y: 286, lx: 0, ly: 0 },             // inverter: utility room, back wall
@@ -286,6 +286,7 @@ async function boot3D() {
   }
   resize();
 
+  canvas.style.opacity = '1';
   G = { THREE, renderer, scene, cam, box, room, roomIn, link, ledM, scrT, PORT, rt, post, pscene, pcam, resize, tp, portOf };
   setScreen(film ? film.CLIP_END : 0);
 }
@@ -302,18 +303,18 @@ const TOP = () => ({ th: 0, el: 90, s: 2.42, t: [0, 0, 60], ax: .5, ay: .5 });
 // the box is the focus: big in the foreground, the house as a model behind it
 const boxSF = () => L.mobile ? Math.min(.7 * L.vw / 460, .4 * L.vh / 320) : Math.min(.32 * L.vw / 460, .38 * L.vh / 320);
 function heroState() {
-  return { th: 0, el: L.mobile ? 50 : 44, s: boxSF() / L.f, t: [0, 0, 60], ax: .5, ay: L.mobile ? .76 : .8 };
+  return { th: 0, el: L.mobile ? 62 : 44, s: boxSF() / L.f, t: [0, L.mobile ? 260 : 0, 60], ax: .5, ay: L.mobile ? .5 : .8 };
 }
 function devState(i) {
   const d = DEV[i], h = hs(), wx = h.x + d.x * h.s, wy = h.y + d.y * h.s, k = L.mobile ? 1.05 : 1.2;
   const tx = L.mobile ? clamp(wx * .55, -40, 40) : wx * .55;
-  return { th: 0, el: L.mobile ? 50 : 46, s: boxSF() * k / L.f, t: [tx, wy * .45, 60], ax: .5, ay: L.mobile ? .66 : .58 };
+  return { th: 0, el: L.mobile ? 62 : 46, s: boxSF() * k / L.f, t: [tx, L.mobile ? wy * .5 : wy * .45, 60], ax: .5, ay: L.mobile ? .55 : .58 };
 }
 const STATES = {
-  ov: () => ({ th: 0, el: L.mobile ? 52 : 52, s: boxSF() * .92 / L.f, t: [0, 0, 60], ax: .5, ay: L.mobile ? .76 : .8 }),
-  how: () => ({ th: 0, el: 62, s: boxSF() * 1.35 / L.f, t: [0, 0, 60], ax: .5, ay: .52 }),
-  why: () => ({ th: 0, el: 54, s: boxSF() * 1.35 / L.f, t: [0, 0, 60], ax: .5, ay: .52 }),
-  end: () => ({ th: 0, el: 90, s: boxSF() * 1.3 / L.f, t: [0, 0, 60], ax: .5, ay: .5 }),
+  ov: () => ({ th: 0, el: L.mobile ? 62 : 52, s: boxSF() * .92 / L.f, t: [0, L.mobile ? 260 : 0, 60], ax: .5, ay: L.mobile ? .5 : .8 }),
+  how: () => ({ th: 0, el: 64, s: boxSF() * (L.mobile ? 1.25 : 1.75) / L.f, t: [0, 0, 120], ax: .5, ay: .5 }),
+  why: () => ({ th: 0, el: 64, s: boxSF() * (L.mobile ? 1.25 : 1.75) / L.f, t: [0, 0, 120], ax: .5, ay: .5 }),
+  end: () => ({ th: 0, el: 90, s: boxSF() * (L.mobile ? 1.25 : 1.75) / L.f, t: [0, 0, 120], ax: .5, ay: .5 }),
 };
 const stateFor = (k) => k === 'hero' ? heroState() : k[0] === 'd' ? devState(+k[1]) : STATES[k]();
 
@@ -449,7 +450,7 @@ function frame(now) {
     else {
       if (handT >= 0) {
         handT = (now - handStart) / 1000;
-        if (handT > .05 && $('#gl').style.opacity !== '1') { $('#gl').style.opacity = '1'; $('#film-wrap').style.opacity = '0'; }
+        if (handT > .05 && $('#film-wrap').style.opacity !== '0') $('#film-wrap').style.opacity = '0';
         if (handT > .5 && body.classList.contains('intro')) { body.classList.remove('intro'); body.classList.add('live'); KS = keyframes(); }
         if (handT > 1.1) body.classList.add('dark');
       }

@@ -101,6 +101,9 @@ main section{position:relative;z-index:1}
 #hero{height:100svh;min-height:560px;touch-action:pan-y;cursor:grab;user-select:none}
 #hero.drag{cursor:grabbing}
 .ch{height:130svh}
+/* without WebGL: the film's last frame stays, and the texts show as plain retro text */
+body.nogl #hero{height:100svh}body.nogl .ch{height:auto;padding:6vh clamp(18px,4vw,40px)}
+body.nogl .sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;display:block;max-width:34ch;margin:0 auto;font-size:24px;color:var(--mint)}
 </style>
 <main id="top">
   <section id="hero"><div class="sr" data-sr="hero"></div></section>
