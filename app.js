@@ -244,11 +244,11 @@ async function boot3D() {
   /* a clean data link from the box to the active device: a dashed arc of pixels */
   const N = 44;
   const mk = (col) => { const m = new THREE.InstancedMesh(new THREE.BoxGeometry(10, 10, 10), basic(col), N); m.count = 0; scene.add(m); return m; };
-  const link = { out: mk('#4E9E78'), back: mk('#B7D2C2'), k: 0, to: -1, N };
+  const link = { out: mk('#2C9667'), back: mk('#B7D2C2'), k: 0, to: -1, N };
 
   /* retro pass: render small, then dither to the film's palette */
   const rt = new THREE.WebGLRenderTarget(4, 4, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: true });
-  const PAL = ['#F4F3EE', '#ECEBE5', '#E2E1DA', '#D6D5CE', '#B9BBB8', '#8C9093', '#6A6F77', '#4A4E55', '#3B3F45', '#2E3136', '#24272B', '#1C1E22', '#141518', '#0C0D0F', '#004225', '#B7D2C2', '#DCE6DC', '#FFFFFF', '#4E9E78'].map((h) => C(h));
+  const PAL = ['#F4F3EE', '#ECEBE5', '#E2E1DA', '#D6D5CE', '#B9BBB8', '#8C9093', '#6A6F77', '#4A4E55', '#3B3F45', '#2E3136', '#24272B', '#1C1E22', '#141518', '#0C0D0F', '#004225', '#B7D2C2', '#E3EBE6', '#FFFFFF', '#2C9667'].map((h) => C(h));
   const post = new THREE.ShaderMaterial({
     uniforms: { tex: { value: rt.texture }, pal: { value: PAL }, lo: { value: new THREE.Vector2() }, bgc: { value: new THREE.Vector2() }, bgr: { value: 300 }, dk: { value: 0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
@@ -489,7 +489,7 @@ function frame(now) {
     DEV.forEach((d, i) => {
       d.s = active === i ? (solved && dispKey.startsWith('d' + i) ? 'ok' : 'work') : inHero && H.fault === i ? 'fault' : '';
       const blink = d.s === 'fault' && Math.floor(t3 * 2.5) % 2;
-      d.lamps.forEach((m) => m.material.color.set(d.s === 'fault' ? (blink ? '#FFFFFF' : '#0C0D0F') : d.s === 'ok' ? '#4E9E78' : '#004225'));
+      d.lamps.forEach((m) => m.material.color.set(d.s === 'fault' ? (blink ? '#FFFFFF' : '#0C0D0F') : d.s === 'ok' ? '#2C9667' : '#004225'));
     });
 
     // 4. orientation
@@ -526,7 +526,7 @@ function frame(now) {
 
     // the box's LEDs pulse while it is connected
     const pulse = active >= 0 ? .5 + .5 * Math.sin(t3 * 6) : 1;
-    ledM[0].color.set(pulse > .5 ? '#004225' : '#4E9E78'); ledM[1].color.set(pulse > .25 ? '#004225' : '#4E9E78');
+    ledM[0].color.set(pulse > .5 ? '#004225' : '#2C9667'); ledM[1].color.set(pulse > .25 ? '#004225' : '#2C9667');
 
     // the logo replays after a click on the box, and when the last chapter comes up
     if (sk === 'end' && lastK !== 'end') replay();

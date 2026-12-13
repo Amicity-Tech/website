@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=VT323&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#E8EDE8;--mute:#8C9093;--brand:#004225;--hi:#4E9E78;--mint:#B7D2C2;--pix:"VT323",ui-monospace,monospace}
+:root{color-scheme:dark;--ink:#E8EDE8;--mute:#8C9093;--brand:#004225;--hi:#2C9667;--mint:#B7D2C2;--pix:"VT323",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:#0C0D0F}
 body{margin:0;background:#F4F3EE;color:var(--ink);font:18px/1.4 var(--pix);overflow-x:clip}
@@ -41,7 +41,7 @@ html:has(body.intro),body.intro{overflow:hidden;height:100%;overscroll-behavior:
 #disp .bar{position:absolute;left:40px;right:40px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:21px;color:#6A6F77;border-top:2px solid #24272B;padding-top:6px}
 #disp .lang{display:flex;gap:6px}
 #disp .lang span{padding:0 7px;box-shadow:inset 0 0 0 2px #3B3F45;color:#8C9093}
-#disp .lang span.on{background:var(--brand);box-shadow:none;color:#fff}
+#disp .lang span.on{background:var(--hi);box-shadow:none;color:#0C0D0F}
 @keyframes ty{to{width:100%}}@keyframes bl{50%{opacity:0}}
 #scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,0,0,.06) 2px 3px)}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.18))}
@@ -52,7 +52,7 @@ html:has(body.intro),body.intro{overflow:hidden;height:100%;overscroll-behavior:
 .dev[data-s=fault]::before{content:"! "}
 .dev[data-s=work]{background:#24272B;color:#fff;box-shadow:inset 0 0 0 2px var(--hi)}
 .dev[data-s=work]::before{content:"› "}
-.dev[data-s=ok]{background:var(--brand);color:#fff;box-shadow:none}
+.dev[data-s=ok]{background:var(--hi);color:#0C0D0F;box-shadow:none}
 .dev[data-s=ok]::before{content:"✓ "}
 .dev.off{opacity:0;pointer-events:none}
 @keyframes blink{50%{background:#0C0D0F;color:#fff;box-shadow:inset 0 0 0 2px #fff}}
@@ -78,9 +78,9 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;po
 header .in{position:relative}
 header .in{display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 clamp(18px,4vw,40px)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px Manrope,system-ui,sans-serif}
-.brand svg{width:36px;height:36px;filter:drop-shadow(0 0 1px rgba(183,210,194,.7)) drop-shadow(0 0 8px rgba(0,0,0,.9))}
+.brand svg{width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(0,0,0,.9))}
 .brand{text-shadow:0 0 10px #0C0D0F,0 0 4px #0C0D0F}
-.brand path{fill:#004225}
+.brand path{fill:var(--hi)}
 #langbtn:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #langbtn{font:20px var(--pix);background:#0C0D0F;color:var(--ink);border:2px solid var(--hi);padding:4px 10px}
 body.intro header{transform:translateY(-110%)}
@@ -127,7 +127,7 @@ footer .dith{height:24px;background:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='4' fill='%23050606'/%3E%3Crect y='4' width='4' height='4' fill='%23050606'/%3E%3C/svg%3E") 0 16px/8px 8px repeat-x}
 footer .in{background:#050606;padding:26px clamp(18px,4vw,40px) 30px;display:grid;grid-template-columns:auto 1fr auto;gap:12px 28px;align-items:center}
 footer .mark{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:24px}
-footer .mark i{display:block;width:12px;height:12px;background:var(--hi);box-shadow:12px 0 0 var(--brand),0 12px 0 var(--brand),12px 12px 0 var(--hi)}
+footer .mark i{display:block;width:12px;height:12px;background:var(--hi);box-shadow:12px 0 0 #1E6547,0 12px 0 #1E6547,12px 12px 0 var(--hi)}
 footer .led{display:flex;gap:6px;align-items:center;font-size:19px}
 footer .led b{width:10px;height:10px;background:var(--hi);animation:bl 1.4s steps(1) infinite}
 @media(max-width:700px){footer .in{grid-template-columns:1fr}}
