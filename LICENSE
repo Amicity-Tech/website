@@ -1,0 +1,13 @@
+Copyright (c) 2026 the founders of Amicity Tech. All rights reserved.
+
+This repository is public so that the website can be served with GitHub Pages
+and so that people can look at how it is built. Viewing the code does not grant
+any licence. No part of it (code, texts, animations, graphics) may be copied,
+modified, published or used for other purposes without prior written permission.
+
+The name "Amicity", "Amicity Tech" and the Amicity logo identify Amicity Tech.
+They may not be used for other products, services or websites, and nothing in
+this repository grants any right to use them.
+
+Third-party software: the page loads three.js (MIT licence, (c) three.js authors)
+from a CDN at runtime; it is not part of this repository.

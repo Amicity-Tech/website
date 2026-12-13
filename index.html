@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amicity Tech</title>
+<meta name="claude:search" content="Teaser landing page for Amicity Tech, a vendor-independent AI diagnostic box for energy devices such as heat pumps, inverters, wallboxes and battery storage. A retro pixel intro draws the box, then a dark 3D plant room appears where devices report faults and the box troubleshoots them; all text runs on the box's own display, with an English/German switch on it.">
+<meta name="description" content="Amicity connects to heat pumps, inverters, wallboxes, battery storage and energy managers from any vendor and finds the cause of a fault with AI.">
+<meta name="theme-color" content="#0C0D0F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#E8EDE8;--mute:#8C9093;--brand:#004225;--hi:#4E9E78;--mint:#B7D2C2;--pix:"VT323",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#0C0D0F}
+body{margin:0;background:#F4F3EE;color:var(--ink);font:18px/1.4 var(--pix);overflow-x:clip}
+body.dark{background:#0C0D0F}
+html:has(body.intro),body.intro{overflow:hidden;height:100%;overscroll-behavior:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="intro">
+
+<!-- the world: 3D room, the box's display, the intro film, retro overlays -->
+<style>
+#stage{position:fixed;inset:0;z-index:0;overflow:hidden}
+#gl{position:absolute;image-rendering:pixelated;opacity:0}
+#film-wrap{position:absolute;transition:opacity .45s steps(5)}
+#film{width:100%;height:100%;display:block;image-rendering:pixelated}
+#disp{position:absolute;left:0;top:0;width:428px;height:288px;transform-origin:0 0;border-radius:54px;overflow:hidden;background:#0C0D0F;color:var(--mint);padding:22px 30px 0;opacity:0;transition:opacity .25s steps(3)}
+#disp.on{opacity:1}
+#disp::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 3px,rgba(0,0,0,.35) 3px 4px);pointer-events:none}
+#disp .body{height:214px;overflow:hidden}
+#disp .l{display:block;font-size:calc(25px * var(--k,1));line-height:1.12;white-space:pre;overflow:hidden;width:0;animation:ty .42s steps(24) forwards}
+#disp .l.w{color:#fff}#disp .l.g{color:var(--hi)}#disp .l.h{color:#fff;font-size:calc(27px * var(--k,1));margin-bottom:4px}
+#disp.big .body{padding-top:8px}#disp.big .l{font-size:calc(32px * var(--k,1));line-height:1.08}#disp.big .l.h{font-size:calc(42px * var(--k,1));margin-bottom:6px}
+#disp .cur{display:inline-block;width:12px;height:22px;background:var(--hi);margin-top:4px;animation:bl 1s steps(1) infinite}
+#disp .bar{position:absolute;left:40px;right:40px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:21px;color:#6A6F77;border-top:2px solid #24272B;padding-top:6px}
+#disp .lang{display:flex;gap:6px}
+#disp .lang span{padding:0 7px;box-shadow:inset 0 0 0 2px #3B3F45;color:#8C9093}
+#disp .lang span.on{background:var(--brand);box-shadow:none;color:#fff}
+@keyframes ty{to{width:100%}}@keyframes bl{50%{opacity:0}}
+#scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(0,0,0,.06) 2px 3px)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.18))}
+#labels{position:fixed;inset:0;z-index:2;pointer-events:none}
+.dev{position:absolute;left:0;top:0;pointer-events:auto;border:0;background:#0C0D0F;color:var(--mint);box-shadow:inset 0 0 0 2px #4A4E55;padding:2px 9px 3px;cursor:pointer;white-space:nowrap;font:20px/1 var(--pix);transition:opacity .3s steps(3)}
+.dev:hover{box-shadow:inset 0 0 0 2px var(--mint)}
+.dev[data-s=fault]{background:#fff;color:#0C0D0F;box-shadow:none;animation:blink .8s steps(1) infinite}
+.dev[data-s=fault]::before{content:"! "}
+.dev[data-s=work]{background:#24272B;color:#fff;box-shadow:inset 0 0 0 2px var(--hi)}
+.dev[data-s=work]::before{content:"› "}
+.dev[data-s=ok]{background:var(--brand);color:#fff;box-shadow:none}
+.dev[data-s=ok]::before{content:"✓ "}
+.dev.off{opacity:0;pointer-events:none}
+@keyframes blink{50%{background:#0C0D0F;color:#fff;box-shadow:inset 0 0 0 2px #fff}}
+@media(max-width:820px){.dev{font-size:18px;padding:1px 7px 3px}}
+#cue{position:fixed;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);color:var(--mute);font-size:22px;pointer-events:none;transition:opacity .4s steps(4);opacity:0}
+body.live #cue{opacity:1}body.scrolled #cue{opacity:0}
+#cue b{display:inline-block;color:var(--hi);font-weight:400;animation:hop 1.2s steps(2) infinite}
+@keyframes hop{50%{transform:translateY(4px)}}
+</style>
+<div id="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+  <div id="disp"><div class="body"></div><div class="bar"><span class="tag">AMICITY</span><span class="lang"><span data-lang="en">EN</span><span data-lang="de">DE</span></span></div></div>
+  <div id="film-wrap"><canvas id="film" width="1600" height="900"></canvas></div>
+  <div id="scan"></div><div id="vig"></div>
+</div>
+<div id="labels"></div>
+<div id="cue" aria-hidden="true"><span id="cue-t">scroll</span> <b>▼</b></div>
+
+<!-- header: the logo only -->
+<style>
+header{position:fixed;top:0;left:0;right:0;z-index:5;transition:transform .4s steps(4)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;pointer-events:none;background:linear-gradient(#0C0D0F 0,rgba(12,13,15,.92) 45%,rgba(12,13,15,0))}
+header .in{position:relative}
+header .in{display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 clamp(18px,4vw,40px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 19px Manrope,system-ui,sans-serif}
+.brand svg{width:36px;height:36px;filter:drop-shadow(0 0 1px rgba(183,210,194,.7)) drop-shadow(0 0 8px rgba(0,0,0,.9))}
+.brand{text-shadow:0 0 10px #0C0D0F,0 0 4px #0C0D0F}
+.brand path{fill:#004225}
+#langbtn:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#langbtn{font:20px var(--pix);background:#0C0D0F;color:var(--ink);border:2px solid var(--hi);padding:4px 10px}
+body.intro header{transform:translateY(-110%)}
+</style>
+<header>
+  <div class="in">
+    <a class="brand" href="#top" aria-label="Amicity Tech">
+      <svg viewBox="640 262 322 318" aria-hidden="true"><path d="M658 562 L668 544 L678 525 L729 419 L741 396 L755 370 L767 351 L780 333 L784 329 L791 321 L797 317 L800 316 L800 317 L806 321 L816 333 L826 347 L834 361 L843 376 L859 407 L902 497 L920 532 L931 550 L937 559 L940 563 L946 566 L948 560 L947 549 L944 534 L937 507 L925 470 L916 443 L904 411 L892 381 L876 348 L867 331 L858 316 L848 303 L840 294 L832 286 L823 280 L816 277 L812 276 L808 275 L800 274 L792 275 L784 278 L781 279 L772 286 L761 296 L752 308 L743 322 L732 342 L720 368 L705 403 L690 445 L675 488 L662 530 L655 555 L654 560 L654 566Z M658 564 L665 559 L674 551 L682 542 L693 530 L713 505 L748 457 L758 445 L765 437 L775 427 L782 423 L787 420 L791 418 L794 418 L800 417 L806 418 L812 421 L820 428 L828 436 L843 455 L872 496 L886 515 L899 530 L909 541 L920 551 L932 560 L942 565 L946 566 L945 562 L925 537 L910 516 L894 491 L868 447 L856 430 L847 417 L838 408 L834 404 L827 399 L822 396 L812 391 L806 390 L800 389 L794 390 L785 391 L780 393 L772 397 L765 401 L758 407 L748 417 L742 424 L732 437 L723 451 L687 511 L677 528 L657 558 L655 561 L654 566Z"/></svg>
+      Amicity Tech
+    </a>
+    <button id="langbtn" type="button">Deutsch</button>
+  </div>
+</header>
+
+<!-- scroll chapters: the content is shown in the world, the text here is for screen readers and search -->
+<style>
+main section{position:relative;z-index:1}
+#hero{height:100svh;min-height:560px;touch-action:pan-y;cursor:grab;user-select:none}
+#hero.drag{cursor:grabbing}
+.ch{height:130svh}
+</style>
+<main id="top">
+  <section id="hero"><div class="sr" data-sr="hero"></div></section>
+  <section class="ch" data-k="how"><div class="sr" data-sr="how"></div></section>
+  <section class="ch" data-k="ov"><div class="sr" data-sr="ov"></div></section>
+  <section class="ch" data-k="d1"><div class="sr" data-sr="d1"></div></section>
+  <section class="ch" data-k="d3"><div class="sr" data-sr="d3"></div></section>
+  <section class="ch" data-k="d4"><div class="sr" data-sr="d4"></div></section>
+  <section class="ch" data-k="d0"><div class="sr" data-sr="d0"></div></section>
+  <section class="ch" data-k="d2"><div class="sr" data-sr="d2"></div></section>
+  <section class="ch" data-k="why"><div class="sr" data-sr="why"></div></section>
+  <section class="ch" data-k="end"><div class="sr" data-sr="end"></div></section>
+</main>
+
+<!-- footer: the room's floor, dithered in -->
+<style>
+footer{position:relative;z-index:1;color:var(--mute)}
+footer .dith{height:24px;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='4' height='4' fill='%23050606'/%3E%3C/svg%3E") 0 0/8px 8px repeat-x,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='4' height='4' fill='%23050606'/%3E%3Crect x='4' y='4' width='4' height='4' fill='%23050606'/%3E%3C/svg%3E") 0 8px/8px 8px repeat-x,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='4' fill='%23050606'/%3E%3Crect y='4' width='4' height='4' fill='%23050606'/%3E%3C/svg%3E") 0 16px/8px 8px repeat-x}
+footer .in{background:#050606;padding:26px clamp(18px,4vw,40px) 30px;display:grid;grid-template-columns:auto 1fr auto;gap:12px 28px;align-items:center}
+footer .mark{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:24px}
+footer .mark i{display:block;width:12px;height:12px;background:var(--hi);box-shadow:12px 0 0 var(--brand),0 12px 0 var(--brand),12px 12px 0 var(--hi)}
+footer .led{display:flex;gap:6px;align-items:center;font-size:19px}
+footer .led b{width:10px;height:10px;background:var(--hi);animation:bl 1.4s steps(1) infinite}
+@media(max-width:700px){footer .in{grid-template-columns:1fr}}
+</style>
+<footer>
+  <div class="dith"></div>
+  <div class="in">
+    <span class="mark"><i aria-hidden="true"></i>&nbsp;&nbsp;AMICITY TECH</span>
+    <span></span>
+    <span class="led"><b aria-hidden="true"></b>© 2026 Amicity Tech</span>
+  </div>
+</footer>
+
+<script src="anim.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
