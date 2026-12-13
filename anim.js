@@ -734,12 +734,12 @@ function amBox(main, scan, opts) {
     const { W: Wd, H: Hd, lo, bgData } = B; const c = lo.getContext('2d'); const id = c.getImageData(0, 0, Wd, Hd), d = id.data;
     const dis = 0;
     if (dis > 0) for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) if (hash(Math.floor(x / 4), Math.floor(y / 4), 21) < dis * 1.05) d[(y * Wd + x) * 4 + 3] = 0;
-    for (let y = 0, i = 0; y < Hd; y++) { const by = (y & 3) << 2; for (let x = 0; x < Wd; x++, i += 4) { const a = d[i + 3] / 255, ia = 1 - a; let r = d[i] * a + bgData[i] * ia, g = d[i + 1] * a + bgData[i + 1] * ia, b = d[i + 2] * a + bgData[i + 2] * ia; const o = BAY[by | (x & 3)] * 22; r = clamp(r + o, 0, 255); g = clamp(g + o, 0, 255); b = clamp(b + o, 0, 255); const p = PAL[LUT[((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)]]; d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; d[i + 3] = 255; } }
+    for (let y = 0, i = 0; y < Hd; y++) { const by = (y & 3) << 2; for (let x = 0; x < Wd; x++, i += 4) { if (d[i + 3] === 0) continue; const a = d[i + 3] / 255, ia = 1 - a; let r = d[i] * a + bgData[i] * ia, g = d[i + 1] * a + bgData[i + 1] * ia, b = d[i + 2] * a + bgData[i + 2] * ia; const o = BAY[by | (x & 3)] * 22; r = clamp(r + o, 0, 255); g = clamp(g + o, 0, 255); b = clamp(b + o, 0, 255); const p = PAL[LUT[((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)]]; d[i] = p[0]; d[i + 1] = p[1]; d[i + 2] = p[2]; d[i + 3] = 255; } }
     if (t >= T_MEET && t < T_MEET + .2) { const src = new Uint8ClampedArray(d), slot = Math.floor(t / .045), sh = 3;
       for (let y = 0; y < Hd; y++) { let off = 0; const band = Math.floor(y / (3 + Math.floor(hash(slot, 9) * 6))); if (hash(band, slot, 4) < .28) off = Math.round((hash(band, slot, 5) - .5) * 40);
         for (let x = 0; x < Wd; x++) { const i = (y * Wd + x) * 4, xs = clamp(x - off, 0, Wd - 1), xr = clamp(xs + sh, 0, Wd - 1), xb = clamp(xs - sh, 0, Wd - 1); d[i] = src[(y * Wd + xr) * 4]; d[i + 1] = src[(y * Wd + xs) * 4 + 1]; d[i + 2] = src[(y * Wd + xb) * 4 + 2]; } } }
     c.putImageData(id, 0, 0);
-    mctx.imageSmoothingEnabled = false; mctx.fillStyle = '#F4F3EE'; mctx.fillRect(0, 0, 1600, 900);
+    mctx.imageSmoothingEnabled = false; mctx.clearRect(0, 0, 1600, 900);   // transparent ground: the page draws the same ground behind, edge to edge
     const on = seg(t, 0, .45);
     if (on >= 1) mctx.drawImage(lo, 0, 0, Wd * px, Hd * px);
     else if (on < .4) { const k = on / .4, w = 1600 * k * k; mctx.fillStyle = '#004225'; mctx.fillRect(800 - w / 2, 448, w, 3); }

@@ -368,7 +368,7 @@ function clickAt(x, y) {
   const l = inLang(x, y); if (l) { setLang(l); return; }
   const { THREE, cam, box } = G;
   const rc = new THREE.Raycaster(); rc.setFromCamera(new THREE.Vector2(((x - L.ox) / (L.lw * L.pix)) * 2 - 1, -((y - L.oy) / (L.lh * L.pix)) * 2 + 1), cam);
-  if (rc.intersectObject(box, true).length) { replay(); return; }
+  if (rc.intersectObject(box, true).length) return;   // a click on the box only straightens it
   const hit = DEV.findIndex((d) => d.inner.scale.y > .5 && rc.intersectObject(d.g, true).length);
   if (hit >= 0) pickDevice(hit);
 }
@@ -554,6 +554,7 @@ function frame(now) {
       if (d.label.dataset.s !== d.s) d.label.dataset.s = d.s;
     });
 
+    G.box.visible = filmDone; if (!filmDone) G.room.visible = false;   // during the film only the ground is drawn here
     // render small, dither, show
     G.renderer.setRenderTarget(G.rt); G.renderer.setClearColor(0x000000, 0); G.renderer.clear(); G.renderer.render(G.scene, G.cam);
     G.renderer.setRenderTarget(null); G.renderer.render(G.pscene, G.pcam);
