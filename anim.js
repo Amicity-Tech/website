@@ -671,7 +671,7 @@ function amBox(main, scan, opts) {
       ctx.drawImage(B.mask, 0, 0);
       if (p < 1.15) { ctx.fillStyle = '#8C9093'; for (const c of B.cells) { const d = p - c[2]; if (d >= 0 && d < .08) { ctx.globalAlpha = 1 - d / .08; ctx.fillRect(c[0], c[1], B.cs, B.cs); } } ctx.globalAlpha = 1; }
     } else if (cam > 0) {
-      ctx.save(); ctx.setTransform(1 / px, 0, 0, 1 / px, 0, 0); paintBody(ctx, 1 - seg(t, T_CLIP, T_CLIP + .6) * .6); ctx.restore();
+      ctx.save(); ctx.setTransform(1 / px, 0, 0, 1 / px, 0, 0); paintBody(ctx, (1 - seg(t, T_CLIP, T_CLIP + .6) * .6) * (1 - cam)); ctx.restore();
     }
     // the screen comes on and plays the logo clip; at the end the box fades into the light ground and the logo stays, centred
     if (t >= T_CLIP) {
@@ -681,7 +681,7 @@ function amBox(main, scan, opts) {
         const a = proj(-hw + BEZ, hd - BEZ, H), b = proj(hw - BEZ, -hd + BEZ, H), sw = b[0] - a[0], sh = b[1] - a[1], sc = Math.max(sw / 1600, sh / 900);
         const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = mx - center[0] * sc, dy = my - center[1] * sc;
         ctx.save(); ctx.setTransform(1 / px, 0, 0, 1 / px, 0, 0); rrPath(ctx, BEZ, H); ctx.clip(); ctx.drawImage(clipCanvas, dx, dy, 1600 * sc, 900 * sc); ctx.restore();
-        ctx.save(); ctx.setTransform(1 / px, 0, 0, 1 / px, 0, 0); glare(ctx, .45); rrPath(ctx, 0, H); ctx.strokeStyle = '#5A5F67'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
+        ctx.save(); ctx.setTransform(1 / px, 0, 0, 1 / px, 0, 0); glare(ctx, .45 * (1 - cam)); rrPath(ctx, 0, H); ctx.strokeStyle = '#5A5F67'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
         if (kEnd > 0) {
           ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = kEnd; ctx.fillStyle = '#F4F3EE'; ctx.fillRect(0, 0, B.W, B.H); ctx.restore();
           clipL.step(CLIP_END);
