@@ -12,50 +12,42 @@ const body = document.body;
 
 /* ---------- words (English first, German on the box's switch) ---------- */
 const NAMES = { en: ['Heat pump', 'Inverter', 'Wallbox', 'Battery storage', 'Energy manager'], de: ['Wärmepumpe', 'Wechselrichter', 'Wallbox', 'Batteriespeicher', 'Energiemanager'] };
-const READ = {
-  en: [
-    [['! HEAT PUMP · INEFFICIENT', 'w'], ['> Modbus RTU · connected', ''], ['Flow 52 °C at 8 °C outside', ''], ['Starts 7/h · short cycling', 'w'], ['→ Heating curve −0.2', 'g'], ['→ Hysteresis to 5 K', 'g']],
-    [['! INVERTER · WRONG SETUP', 'w'], ['> SunSpec · Modbus TCP', ''], ['Installed 9.8 kWp · 2 strings', ''], ['Configured for 12.0 kWp', 'w'], ['→ Correct system size', 'g'], ['→ Adjust export limit', 'g']],
-    [['! WALLBOX · ERROR F24', 'w'], ['> Modbus TCP · connected', ''], ['Charging stopped', ''], ['FW 1.4.2 · known bug', 'w'], ['→ Update 1.6.0 ready', 'g'], ['→ Install? [technician]', 'g']],
-    [['! BATTERY · CAPACITY LOW', 'w'], ['> CAN bus · BMS answers', ''], ['Cells 3.31 – 3.34 V', ''], ['Cell 11: 3.18 V · drifting', 'w'], ['→ Balance + recalibrate', 'g'], ['→ Flag module 2', 'g']],
-    [['! ENERGY MANAGER · NO DATA', 'w'], ['> Modbus TCP scan · 4 devices', ''], ['Device 3 does not answer', 'w'], ['SunSpec mapping off by 1', 'w'], ['→ Fix register mapping', 'g'], ['→ Check grid settings', 'g']],
-  ],
-  de: [
-    [['! WÄRMEPUMPE · INEFFIZIENT', 'w'], ['> Modbus RTU · verbunden', ''], ['Vorlauf 52 °C · außen 8 °C', ''], ['Starts 7/h · taktet', 'w'], ['→ Heizkurve −0,2', 'g'], ['→ Hysterese auf 5 K', 'g']],
-    [['! WECHSELRICHTER · SETUP', 'w'], ['> SunSpec · Modbus TCP', ''], ['Verbaut 9,8 kWp · 2 Strings', ''], ['Konfiguriert: 12,0 kWp', 'w'], ['→ Leistung korrigieren', 'g'], ['→ Exportlimit anpassen', 'g']],
-    [['! WALLBOX · FEHLER F24', 'w'], ['> Modbus TCP · verbunden', ''], ['Laden abgebrochen', ''], ['FW 1.4.2 · bekannter Bug', 'w'], ['→ Update 1.6.0 bereit', 'g'], ['→ Installieren? [Techniker]', 'g']],
-    [['! SPEICHER · KAPAZITÄT', 'w'], ['> CAN-Bus · BMS antwortet', ''], ['Zellen 3,31 – 3,34 V', ''], ['Zelle 11: 3,18 V · Drift', 'w'], ['→ Balancing + Kalibrierung', 'g'], ['→ Modul 2 markieren', 'g']],
-    [['! ENERGIEMANAGER · STUMM', 'w'], ['> Modbus-TCP-Scan · 4 Geräte', ''], ['Gerät 3 antwortet nicht', 'w'], ['SunSpec-Mapping +1 Register', 'w'], ['→ Mapping korrigieren', 'g'], ['→ Netzparameter prüfen', 'g']],
-  ],
-};
+// The use cases and chapter texts are encrypted (content.enc.js); the access code typed on the box's display opens them.
+const READ = { en: null, de: null };
 const T = {
   en: {
     hero: [['Every technician', 'h'], ['diagnoses like', 'h'], ['your best one.', 'h'], ['› click a device', 'g']],
-    ov: [['One box.', 'h'], ['Every device.', 'h'], ['Modbus · CAN · SunSpec', 'g'], ['RS485 · any brand', 'g']],
-    how: [['HOW IT WORKS', 'h'], ['1 Plug in · read-only', ''], ['2 Describe the fault', ''], ['  in plain words', ''], ['3 Agent reads + checks', ''], ['→ Cause + next step', 'g']],
-    why: [['FOR INSTALLERS', 'h'], ['+ Fix it on the first visit', ''], ['+ No second trip', ''], ['+ Less reliance on', ''], ['  one expert', ''], ['+ Every brand, one tool', 'g']],
-    end: [['More', 'h'], ['soon.', 'h'], ['› scroll up to play', 'g']],
-    found: '✓ Cause found', ex: 'EXAMPLE', cue: 'scroll', btn: 'Deutsch',
-    foot: 'All use cases shown are examples, not promised features. Values are sample data.',
+    lock: [['LOCKED', 'h'], ['Invited guests only.', ''], ['Type the access code', ''], ['on this display:', '']],
+    open: [['UNLOCKED', 'h'], ['✓ Welcome.', ''], ['› scroll on', '']],
+    found: '✓ Cause found', ex: 'EXAMPLE', cue: 'scroll', btn: 'Deutsch', wrong: '✗ wrong code', pw: 'Access code',
     title: 'Amicity Tech – AI diagnostics for energy devices',
   },
   de: {
     hero: [['Jeder Techniker', 'h'], ['diagnostiziert', 'h'], ['wie dein bester.', 'h'], ['› Gerät anklicken', 'g']],
-    ov: [['Eine Box.', 'h'], ['Jedes Gerät.', 'h'], ['Modbus · CAN · SunSpec', 'g'], ['RS485 · jede Marke', 'g']],
-    how: [['SO LÄUFT’S', 'h'], ['1 Anstecken · nur lesen', ''], ['2 Fehler beschreiben', ''], ['  in normaler Sprache', ''], ['3 Agent liest + prüft', ''], ['→ Ursache + nächster Schritt', 'g']],
-    why: [['FÜR INSTALLATEURE', 'h'], ['+ Beim ersten Einsatz lösen', ''], ['+ Keine zweite Anfahrt', ''], ['+ Weniger abhängig vom', ''], ['  einen Experten', ''], ['+ Jede Marke, ein Werkzeug', 'g']],
-    end: [['Mehr', 'h'], ['folgt.', 'h'], ['› nach oben zum Spielen', 'g']],
-    found: '✓ Ursache gefunden', ex: 'BEISPIEL', cue: 'scrollen', btn: 'English',
-    foot: 'Alle gezeigten Anwendungsfälle sind Beispiele, keine zugesagten Funktionen. Werte sind Beispieldaten.',
+    lock: [['GESPERRT', 'h'], ['Nur für Eingeladene.', ''], ['Zugangscode hier', ''], ['auf dem Display tippen:', '']],
+    open: [['FREIGESCHALTET', 'h'], ['✓ Willkommen.', ''], ['› weiter scrollen', '']],
+    found: '✓ Ursache gefunden', ex: 'BEISPIEL', cue: 'scrollen', btn: 'English', wrong: '✗ falscher Code', pw: 'Zugangscode',
     title: 'Amicity Tech – KI-Diagnose für Energiegeräte',
   },
 };
+let unlocked = false;
+async function unlock(code) {
+  const { default: b64, ITER } = await import('./content.enc.js');
+  const all = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), sub = crypto.subtle;
+  const base = await sub.importKey('raw', new TextEncoder().encode(code.trim().toLowerCase()), 'PBKDF2', false, ['deriveKey']);
+  const key = await sub.deriveKey({ name: 'PBKDF2', salt: all.subarray(0, 16), iterations: ITER, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const data = JSON.parse(new TextDecoder().decode(await sub.decrypt({ name: 'AES-GCM', iv: all.subarray(16, 28) }, key, all.subarray(28))));
+  ['en', 'de'].forEach((l) => { READ[l] = data[l].READ; Object.assign(T[l], data[l].T); });
+  unlocked = true; body.classList.remove('locked'); KS = [];
+  try { sessionStorage.setItem('amicity-code', code); } catch (e) {}
+  setLang(lang);
+}
 let lang = 'en';
 try { if (localStorage.getItem('amicity-lang') === 'de') lang = 'de'; } catch (e) {}
 function lines(key, big) {
   const t = T[lang];
   if (key[0] === 'd') {
-    const i = +key[1], r = READ[lang][i];
+    const i = +key[1], r = READ[lang] && READ[lang][i]; if (!r) return null;
     if (big) return [[NAMES[lang][i], 'h'], ...r.filter((x) => x[1] === 'g'), [t.found, 'g']];
     return [...r, [t.found, 'g']];
   }
@@ -67,7 +59,8 @@ function setLang(l) {
   document.documentElement.lang = l; document.title = T[l].title;
   $('#cue-t').textContent = T[l].cue; $('#langbtn').textContent = T[l].btn;
   $$('#disp .lang span').forEach((s) => s.classList.toggle('on', s.dataset.lang === l));
-  $$('[data-sr]').forEach((el) => { const k = el.dataset.sr; el.textContent = (k === 'hero' ? 'Amicity Tech. ' : '') + lines(k, false).map((x) => x[0]).join(' '); });
+  $$('[data-sr]').forEach((el) => { const k = el.dataset.sr; const ls = lines(k, false); el.textContent = ls ? (k === 'hero' ? 'Amicity Tech. ' : '') + ls.map((x) => x[0]).join(' ') : ''; });
+  $('#pw').setAttribute('aria-label', T[l].pw);
   DEV.forEach((d, i) => { d.label.textContent = NAMES[l][i]; });
   dispKey = '';
 }
@@ -312,6 +305,7 @@ function devState(i) {
 }
 const STATES = {
   ov: () => ({ th: 0, el: L.mobile ? 46 : 52, s: boxSF() * .92 / L.f, t: [0, L.mobile ? 230 : 0, 60], ax: .5, ay: L.mobile ? .56 : .8 }),
+  lock: () => STATES.how(),
   how: () => ({ th: 0, el: 64, s: boxSF() * (L.mobile ? 1.25 : 1.75) / L.f, t: [0, 0, 120], ax: .5, ay: .5 }),
   why: () => ({ th: 0, el: 64, s: boxSF() * (L.mobile ? 1.25 : 1.75) / L.f, t: [0, 0, 120], ax: .5, ay: .5 }),
   end: () => ({ th: 0, el: 90, s: boxSF() * (L.mobile ? 1.25 : 1.75) / L.f, t: [0, 0, 120], ax: .5, ay: .5 }),
@@ -379,7 +373,7 @@ document.addEventListener('pointermove', (e) => { if (!e.target.closest('a,butto
 let replayT = -1;
 function replay() { if (replayT < 0 && film) replayT = 0; }
 function pickDevice(i) {
-  if (scrollY > innerHeight * .4) { $(`[data-k="d${i}"]`).scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
+  if (scrollY > innerHeight * .4) { if (!unlocked) return; $(`[data-k="d${i}"]`).scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); return; }
   H.sel = i; H.work = 0; H.idle = 0; H.align = true; H.vy = H.vp = 0;
   if (H.fault === i) H.fault = -1;
 }
@@ -389,7 +383,7 @@ const secs = [hero, ...$$('main .ch')];
 let KS = [];
 function keyframes() {
   const mid = (el) => { const r = el.getBoundingClientRect(); return r.top + scrollY + r.height / 2; };
-  return secs.map((el, i) => ({ y: i === 0 ? innerHeight / 2 : mid(el), k: i === 0 ? 'hero' : el.dataset.k }));
+  return secs.filter((el) => el.offsetHeight > 0).map((el, i) => ({ y: i === 0 ? innerHeight / 2 : mid(el), k: i === 0 ? 'hero' : el.dataset.k }));   // locked: hidden chapters drop out
 }
 function storyAt(y) {
   let i = 0; while (i < KS.length - 2 && y > KS[i + 1].y) i++;
@@ -402,9 +396,12 @@ let dispT = 0;
 function showDisp(key) {
   disp.classList.remove('on'); if (!key) return;
   const big = key.endsWith('b'), k = key.slice(0, -1), ls = lines(k, big);
-  disp.classList.toggle('big', big);
-  dbody.innerHTML = ls.map((x, i) => `<span class="l ${x[1]}" style="animation-delay:${(i * .36 + .15).toFixed(2)}s"></span>`).join('') + '<span class="cur"></span>';
-  $$('.l', dbody).forEach((el, i) => { el.textContent = ls[i][0] || ' '; });
+  if (!ls) return;
+  disp.classList.toggle('big', big); disp.classList.toggle('ok', k === 'open');
+  dbody.innerHTML = ls.map((x, i) => `<span class="l ${x[1]}" style="animation-delay:${(i * .36 + .15).toFixed(2)}s"></span>`).join('') +
+    (k === 'lock' ? `<span class="l g pwl" style="animation-delay:${(ls.length * .36 + .15).toFixed(2)}s"></span>` : '') + '<span class="cur"></span>';
+  $$('.l', dbody).forEach((el, i) => { el.textContent = ls[i] ? ls[i][0] || ' ' : ' '; });
+  if (k === 'lock') pwShow();
   let fit = 1; dbody.style.setProperty('--k', 1);
   while (fit > .62 && dbody.scrollHeight > dbody.clientHeight + 1) { fit -= .04; dbody.style.setProperty('--k', fit.toFixed(2)); }
   dtag.textContent = k[0] === 'd' ? T[lang].ex : 'AMICITY';
@@ -421,6 +418,35 @@ function placeDisp() {
   const m = [(P[1][0] - P[0][0]) / 428, (P[1][1] - P[0][1]) / 428, (P[2][0] - P[0][0]) / 288, (P[2][1] - P[0][1]) / 288, P[0][0], P[0][1]];
   disp.style.transform = `matrix(${m.map((x) => x.toFixed(4)).join(',')})`;
 }
+
+/* ---------- the access code, typed on the display ---------- */
+// a real (invisible) input lies over the display, so phones open their keyboard; the display shows the code as dots
+const pw = $('#pw');
+let pwMsg = 0, pwBusy = false;
+function pwShow() {
+  const el = $('.pwl', dbody); if (!el) return;
+  el.textContent = performance.now() < pwMsg ? T[lang].wrong : '› ' + '•'.repeat(Math.min(pw.value.length, 16)) + (pwBusy ? ' …' : '');
+  el.classList.toggle('w', performance.now() < pwMsg);
+}
+function placePw() {
+  const on = !unlocked && dispKey.startsWith('lock') && disp.style.visibility !== 'hidden';
+  pw.classList.toggle('on', on);
+  if (!on) { if (document.activeElement === pw) pw.blur(); return; }
+  const r = dbody.getBoundingClientRect();
+  Object.assign(pw.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  if (!L.mobile && document.activeElement !== pw && performance.now() - dispT > 600) pw.focus({ preventScroll: true });
+  if (pwMsg && performance.now() >= pwMsg) { pwMsg = 0; pwShow(); }
+}
+async function tryCode() {
+  if (pwBusy || !pw.value.trim()) return;
+  pwBusy = true; pwShow();
+  try { await unlock(pw.value); pw.value = ''; pw.blur(); dispKey = ''; }
+  catch (e) { pwMsg = performance.now() + 1600; pw.value = ''; }
+  pwBusy = false; pwShow();
+}
+pw.addEventListener('input', () => { pwMsg = 0; pwShow(); });
+pw.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); tryCode(); } });
+$('#pwform').addEventListener('submit', (e) => { e.preventDefault(); tryCode(); });
 
 /* ---------- the loop ---------- */
 let t3 = 0, lastK = '';
@@ -465,7 +491,7 @@ function frame(now) {
 
     // the room rises once the camera turns, and sinks again for the last chapters
     const rise = filmDone ? clamp((handT < 0 ? 9 : handT) - 1.2) : 0;
-    const roomOn = inHero || sk === 'hero' || sk === 'how' || sk === 'ov' || sk[0] === 'd';
+    const roomOn = inHero || sk === 'hero' || sk === 'lock' || sk === 'how' || sk === 'ov' || sk[0] === 'd';
     DEV.forEach((d, i) => {
       d.v = d.v === undefined ? 1 : clamp(d.v + (roomOn ? dt * 2.5 : -dt * 3));
       const k = Math.min(clamp(rise * 2.2 - i * .25), d.v);
@@ -537,12 +563,12 @@ function frame(now) {
     const sf = st.s * L.f;
     let key = '';
     if (filmDone && (handT < 0 || handT > 2.6) && replayT < 0) {
-      if (inHero) key = H.sel >= 0 ? 'd' + H.sel : 'hero';
-      else if (story.firm > .25) key = sk;
+      if (inHero) key = H.sel >= 0 && unlocked ? 'd' + H.sel : 'hero';   // locked: only the data link, no diagnosis
+      else if (story.firm > .25) key = sk === 'lock' ? (unlocked ? 'open' : 'lock') : sk;
     }
     if (key) key += key === 'hero' || key === 'ov' || key === 'end' || sf < .6 ? 'b' : 'l';
     if (key !== dispKey) { dispKey = key; showDisp(key); }
-    placeDisp();
+    placeDisp(); placePw();
 
     // labels over the devices
     DEV.forEach((d, i) => {
@@ -564,4 +590,5 @@ function frame(now) {
 
 addEventListener('resize', () => { layout(); if (G) G.resize(); KS = []; if (film && !filmDone) film.frame(Math.min(ft, TT)); });
 setLang(lang);
+try { const c = sessionStorage.getItem('amicity-code'); if (c) unlock(c).catch(() => sessionStorage.removeItem('amicity-code')); } catch (e) {}
 boot3D().finally(() => { last = performance.now(); requestAnimationFrame(frame); });

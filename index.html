@@ -22,7 +22,7 @@ html:has(body.intro),body.intro{overflow:hidden;height:100%;overscroll-behavior:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body class="intro">
+<body class="intro locked">
 
 <!-- the world: 3D room, the box's display, the intro film, retro overlays -->
 <style>
@@ -101,12 +101,24 @@ main section{position:relative;z-index:1}
 #hero{height:100svh;min-height:560px;touch-action:pan-y;cursor:grab;user-select:none}
 #hero.drag{cursor:grabbing}
 .ch{height:130svh}
+/* the access code: until it is typed, the page ends at the lock chapter */
+body.locked main .ch:not([data-k=lock]),body.locked footer{display:none}
+#pw{position:fixed;left:0;top:0;width:10px;height:10px;opacity:0;border:0;padding:0;margin:0;font-size:16px;background:transparent;color:transparent;caret-color:transparent;cursor:text;display:none}
+#pw.on{display:block}
+#disp.ok{background:var(--hi);color:#0C0D0F}
+#disp.ok .l,#disp.ok .l.h,#disp.ok .l.w,#disp.ok .l.g{color:#0C0D0F}
+#disp.ok .cur{background:#0C0D0F}
+#disp.ok .bar{color:#0C0D0F;border-top-color:#1E6547}
+#disp.ok .lang span{color:#0C0D0F;box-shadow:inset 0 0 0 2px #0C0D0F}#disp.ok .lang span.on{background:#0C0D0F;color:var(--hi)}
 /* without WebGL: the film's last frame stays, and the texts show as plain retro text */
 body.nogl #hero{height:100svh}body.nogl .ch{height:auto;padding:6vh clamp(18px,4vw,40px)}
+body.nogl #pw{display:block;position:static;opacity:1;margin:16px auto;width:16ch;height:auto;padding:6px 10px;font:24px var(--pix);background:#0C0D0F;color:var(--mint);caret-color:var(--hi);border:2px solid var(--hi)}
 body.nogl .sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;display:block;max-width:34ch;margin:0 auto;font-size:24px;color:var(--mint)}
 </style>
 <main id="top">
   <section id="hero"><div class="sr" data-sr="hero"></div></section>
+  <section class="ch" data-k="lock"><div class="sr" data-sr="lock"></div>
+    <form id="pwform" autocomplete="off"><input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Access code"></form></section>
   <section class="ch" data-k="how"><div class="sr" data-sr="how"></div></section>
   <section class="ch" data-k="ov"><div class="sr" data-sr="ov"></div></section>
   <section class="ch" data-k="d1"><div class="sr" data-sr="d1"></div></section>
